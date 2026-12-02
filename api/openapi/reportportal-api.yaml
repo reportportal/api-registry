@@ -6,57 +6,31 @@ openapi: 3.0.3
 info:
   title: ReportPortal API
   version: Organization
-  description: >
+  description: |
     ![reportportal-logo](https://reportportal.io/docs/img/logo.svg)
 
-
-    This is the API documentation for ReportPortal. We describe this
-    documentation
-
-    following our [API
-    Principles](https://github.com/reportportal/reportportal-common-api/blob/main/docs/api-principles.md)
-
-    and [RESTful API
-    Guidelines](https://opensource.zalando.com/restful-api-guidelines/).
-
+    This is the API documentation for ReportPortal. We describe this documentation
+    following our [API Principles](https://github.com/reportportal/reportportal-common-api/blob/main/docs/api-principles.md)
+    and [RESTful API Guidelines](https://opensource.zalando.com/restful-api-guidelines/).
 
     Because this documentation is created according to the
-
-    [API design first
-    approach](https://swagger.io/resources/articles/adopting-an-api-first-approach/),
-
-    it doesn't contain information about all existing endpoints. There are only
-    pre-designed endpoints.
-
+    [API design first approach](https://swagger.io/resources/articles/adopting-an-api-first-approach/),
+    it doesn't contain information about all existing endpoints. There are only pre-designed endpoints.
     If you want to see the full documentation, you can check
-
-    the [Auto-generated API
-    documentation](https://reportportal.io/docs/category/api/service-api).
-
+    the [Auto-generated API documentation](https://reportportal.io/docs/category/api/service-api).
 
     # Introduction
 
-
     ReportPortal is a service for continuous testing.
-
     It provides a platform for test automation and allows you to analyze
-
     the results of tests in various ways. The service is implemented as a web
-
     application and is available through a web interface or API.
-
 
     # Authentication
 
-
-    ReportPortal uses the [JWT](https://jwt.io/) authentication protocol for UI
-    client requests and
-
-    the [API
-    Key](https://reportportal.io/docs/reportportal-configuration/HowToGetAnAccessTokenInReportPortal/#2-authorization-with-users-api-key-for-agents)
-
+    ReportPortal uses the [JWT](https://jwt.io/) authentication protocol for UI client requests and
+    the [API Key](https://reportportal.io/docs/reportportal-configuration/HowToGetAnAccessTokenInReportPortal/#2-authorization-with-users-api-key-for-agents)
     for agent requests.
-
 
     Both approaches use the same security scheme: `Bearer`.
   contact:
@@ -106,6 +80,9 @@ tags:
   - name: settings
     description: API for managing server-wide instance settings.
     x-displayName: settings
+  - name: test-folders
+    description: API for working with test folders.
+    x-displayName: test-folders
   - name: invitations
     description: API for working with user invitations.
     x-displayName: invitations
@@ -118,37 +95,23 @@ paths:
     post:
       summary: Search activities by complex criteria
       operationId: activities-search
-      description: >-
+      description: |-
         Create search request by activities.
 
-
-        You can use the following attributes as a
-        `search_criteria[*].filter_key` for filtering:
-
+        You can use the following attributes as a `search_criteria[*].filter_key` for filtering:
 
         - `eventName`
-
         - `objectType`
-
         - `objectName`
-
         - `organizationId`
-
         - `organizationName`
-
         - `projectId`
-
         - `projectName`
-
         - `subjectType`
-
         - `subjectName`
-
         - `createdAt`
 
-
         ### Authority
-
 
         - `ADMINISTRATOR`
       tags:
@@ -168,14 +131,10 @@ paths:
               limit: 300
               sort: createdAt
               order: DESC
-        description: >
-          This is a [GET with body
-          payload](https://opensource.zalando.com/restful-api-guidelines/#get-with-body) 
-
+        description: |
+          This is a [GET with body payload](https://opensource.zalando.com/restful-api-guidelines/#get-with-body) 
           that doesn't create resources. 
-
-          It returns all activities matching the query passed as the request
-          input payload.
+          It returns all activities matching the query passed as the request input payload.
       responses:
         '200':
           description: OK
@@ -294,10 +253,8 @@ paths:
     get:
       summary: Get a list of activities for a specific test item
       operationId: getTestItemActivities
-      description: >-
-        Fetches a list of activities for a specific test item in a project,
-        including
-
+      description: |-
+        Fetches a list of activities for a specific test item in a project, including
         activities that matched patterns for it.
       tags:
         - activities
@@ -927,9 +884,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateOrganizationRequest'
-        description: >-
-          You can create an organization provide name and slug. If the `slug` is
-          not provided, it will be generated from the `name`.
+        description: You can create an organization provide name and slug. If the `slug` is not provided, it will be generated from the `name`.
       responses:
         '201':
           description: Created
@@ -955,33 +910,22 @@ paths:
       operationId: post-organizations-searches
       tags:
         - organizations
-      description: >
+      description: |
         Create search request for organizations by provided criteria.
 
-
-        You can use the following attributes as a
-        `search_criteria[*].filter_key` for filtering:
-
+        You can use the following attributes as a `search_criteria[*].filter_key` for filtering:
 
         - `name` - filter by organization name.
-
         - `slug` - filter by organization slug.
-
         - `type` - filter by organization type.
-
         - `created_at` - filter by creation date.
-
         - `updated_at` - filter by last update date.
-
 
         ### CSV Export
 
-
         Use text/csv for the Accept header to export organizations.
 
-
         ### Authority
-
 
         - `ADMINISTRATOR`
       parameters:
@@ -1021,12 +965,9 @@ paths:
                   - Last launch date
                   - Storage
                   - Billing plan
-              example: >-
-                Organization name,Type,Projects,Members,Launches,Last launch
-                date,Storage,Billing_plan
-
-                Example
-                Organization,Internal,10,100,50,2023-10-01T12:00:00Z,75,Pro
+              example: |-
+                Organization name,Type,Projects,Members,Launches,Last launch date,Storage,Billing_plan
+                Example Organization,Internal,10,100,50,2023-10-01T12:00:00Z,75,Pro
         '400':
           $ref: '#/components/responses/Error'
         '401':
@@ -1106,29 +1047,19 @@ paths:
       operationId: patch-organization-org_id
       tags:
         - organizations
-      description: >-
+      description: |-
         Partial update organization information.
-
         Model supports only organization users update.
 
-
         | Path      | Operation | Value
-
         |-          |-          |-
-
         | `/users/-`| `add`     | `object{id:int,org_role:string}`
-
-        | `/users`  | `replace` | `array<object{id:int,org_role:string}>`,
-        `array<null>`
-
+        | `/users`  | `replace` | `array<object{id:int,org_role:string}>`, `array<null>`
         | `/users`  | `remove`  | `array<object{id:int}>`, `null`
-
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
       requestBody:
         content:
@@ -1216,19 +1147,14 @@ paths:
       operationId: updateOrgSettingsByOrgId
       tags:
         - organizations
-      description: >-
-        > **Important**: Values for `logs.period` and `attachments.period`
-        cannot exceed the value of `launches.period`.
-
+      description: |-
+        > **Important**: Values for `logs.period` and `attachments.period` cannot exceed the value of `launches.period`.
 
         Update organization settings.
 
-
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
       responses:
         '200':
@@ -1310,43 +1236,27 @@ paths:
     post:
       summary: Assignment user to organization
       operationId: post-organizations-org_id-users
-      description: >-
-        This is a endpoint that provides a flow for assigning a user to the
-        organization.
-
-        It can be used as a bulk endpoint if you provide a list of projects for
-        assignment.
-
+      description: |-
+        This is a endpoint that provides a flow for assigning a user to the organization.
+        It can be used as a bulk endpoint if you provide a list of projects for assignment.
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
-
 
         ### Project authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
-
 
         #### For assignment user to the organization's projects:
 
-
-        A users with the `ADMINISTRATOR` and `MANAGER` roles can assign users to
-        the organization.
-
+        A users with the `ADMINISTRATOR` and `MANAGER` roles can assign users to the organization.
 
         ### Response event statuses
 
-
-        You will get different statuses for project assignments according to
-        which user you want
-
+        You will get different statuses for project assignments according to which user you want
         to assign to the organization.
       tags:
         - organization-users
@@ -1414,41 +1324,28 @@ paths:
         description: Provide organization's user information for update.
       tags:
         - organization-users
-      description: >-
+      description: |-
         For managing user roles and project assignment within organization.
-
 
 
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
-
 
         ### Project authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
-
 
         #### For assignment user to the organization's projects:
 
-
-        Users with the `Administrator` and `Manager` roles can change user roles
-        and project assignment within organization.
-
+        Users with the `Administrator` and `Manager` roles can change user roles and project assignment within organization.
 
         ### Response event statuses
 
-
-        You will get different statuses for project assignments according to
-        which user you want
-
+        You will get different statuses for project assignments according to which user you want
         to assign to the organization.
       security:
         - BearerAuth: []
@@ -1620,9 +1517,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ProjectBase'
-        description: >-
-          You can create an project provide name and slug. If the `slug` is not
-          provided, it will be generated from the `name`.
+        description: You can create an project provide name and slug. If the `slug` is not provided, it will be generated from the `name`.
       security:
         - BearerAuth: []
   /organizations/{org_id}/projects/searches:
@@ -1642,28 +1537,18 @@ paths:
           $ref: '#/components/responses/Error'
         '401':
           $ref: '#/components/responses/Error'
-      description: >-
+      description: |-
         Create search request for organization projects by provided criteria.
 
-
-        You can use the following attributes as a
-        `search_criteria[*].filter_key` for filtering:
-
+        You can use the following attributes as a `search_criteria[*].filter_key` for filtering:
 
         - `name` - filter by project name.
-
         - `slug` - filter by project slug.
-
         - `key` - filter by project key.
-
         - `created_at` - filter by creation date.
-
         - `updated_at` - filter by last update date.
-
         - `users` - filter by the number of users.
-
         - `launches` - filter by the number of launches.
-
         - `last_launch_occurred` - filter by the last launch occurrence.
       requestBody:
         content:
@@ -1692,40 +1577,25 @@ paths:
           $ref: '#/components/responses/Error'
         '404':
           $ref: '#/components/responses/Error'
-      description: >-
+      description: |-
         Partial update project information.
-
         Model relates with a PUT Project update model.
 
-
         | Path      | Operation | Value
-
         |-          |-          |-
-
         | `/name`   | `replace` | `string`
-
         | `/slug`   | `replace` | `string`
-
         | `/users/-`| `add`     | `object{id:int,project_role:string}`
-
-        | `/users`  | `replace` | `array<object{id:int,project_role:string}>`,
-        `array<null>`
-
+        | `/users`  | `replace` | `array<object{id:int,project_role:string}>`, `array<null>`
         | `/users`  | `remove`  | `array<object{id:int}>`, `null`
-
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
-
         - `MEMBER`
 
-
         ### Member authority
-
 
         - `EDITOR`
       tags:
@@ -1917,20 +1787,14 @@ paths:
     delete:
       operationId: deleteOrgIntegrations
       summary: Delete organization integrations
-      description: >
+      description: |
         Delete organization integrations.
-
-        If the `type` query parameter is provided, only integrations of the
-        specified type are deleted.
-
+        If the `type` query parameter is provided, only integrations of the specified type are deleted.
         Otherwise, all organization integrations are deleted.
-
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
       tags:
         - organization-integrations
@@ -2059,22 +1923,15 @@ paths:
     post:
       operationId: checkOrgIntegrationConnection
       summary: Check organization integration connection
-      description: >
-        Verify that the integration can reach the external system using its
-        current configuration.
+      description: |
+        Verify that the integration can reach the external system using its current configuration.
 
-
-        Returns the live connection status. The result is also persisted on the
-        integration as `connection_status`,
-
+        Returns the live connection status. The result is also persisted on the integration as `connection_status`,
         so list views can show broken integrations without re-checking each one.
-
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `MANAGER`
       tags:
         - organization-integrations
@@ -2103,35 +1960,23 @@ paths:
     post:
       summary: Execute a plugin command
       operationId: executePluginCommand
-      description: >-
+      description: |-
         Execute a command in a plugin within a given context.
 
-
-        This universal endpoint supports global, organization, and project
-        contexts.
-
+        This universal endpoint supports global, organization, and project contexts.
 
         Context parameters defining where the command should be executed.
 
-
         Scope can be omitted and is derived from provided identifiers:
 
-
         - If `project_id` is present → scope is `PROJECT`.
-
         - Else if `org_id` is present → scope is `ORGANIZATION`.
-
         - Else → scope is `GLOBAL`.
 
-
         When `scope` is explicitly provided, it is authoritative: the request
-
         MUST include only the identifiers required for that scope and MUST NOT
-
         include extra identifiers (e.g., `project_id` is not allowed for
-
         `ORGANIZATION`). For `PROJECT`, `org_id` is optional but, if provided,
-
         should match the organization of the project.
       tags:
         - plugins
@@ -2163,9 +2008,7 @@ paths:
                     example_param: example_value
               organization:
                 summary: Organization scope (derived)
-                description: >-
-                  Provide org_id; scope may be omitted and will be treated as
-                  ORGANIZATION.
+                description: Provide org_id; scope may be omitted and will be treated as ORGANIZATION.
                 value:
                   context:
                     org_id: 123
@@ -2173,9 +2016,7 @@ paths:
                     action: sync
               project:
                 summary: Project scope (derived)
-                description: >-
-                  Provide project_id; org_id is optional if applicable for your
-                  setup.
+                description: Provide project_id; org_id is optional if applicable for your setup.
                 value:
                   context:
                     project_id: 456
@@ -2614,19 +2455,13 @@ paths:
       tags:
         - settings
       deprecated: true
-      description: >-
+      description: |-
         Enable or disable a server-wide analytics integration.
 
-
-        Equivalent to `PUT /settings/analytics`. Kept only for backward
-        compatibility with
-
-        legacy clients that use the `POST` verb; prefer `PUT
-        /settings/analytics`.
-
+        Equivalent to `PUT /settings/analytics`. Kept only for backward compatibility with
+        legacy clients that use the `POST` verb; prefer `PUT /settings/analytics`.
 
         ### Authority
-
 
         - `ADMINISTRATOR`
       requestBody:
@@ -2655,6 +2490,100 @@ paths:
           $ref: '#/components/responses/Error'
       security:
         - BearerAuth: []
+  /projects/{project_key}/test-folders/searches:
+    parameters:
+      - schema:
+          type: string
+        name: project_key
+        in: path
+        required: true
+        description: Project key.
+    post:
+      summary: Search test folders by complex criteria
+      operationId: searchTestFolders
+      description: |-
+        Search test folders of a project by the criteria of their test cases.
+
+        A folder is returned when it matches the criteria itself or when it is a parent of a matching folder.
+        `count_of_test_cases` is the number of test cases in the folder that match the criteria.
+
+        You can use the following attributes as a `search_criteria[*].filter_key` for filtering:
+
+        - `id`, `name`, `description`, `parent_folder_id` - filter by the folder.
+        - `test_plan_id`, `test_case_name`, `test_case_priority` - filter by the test cases of the folder.
+        - `test_case_description`, `test_case_precondition`, `test_case_instructions`,
+          `test_case_expected_result`, `test_case_requirement` - the content of the test cases of the folder.
+          Only the `CNT` and `NOT_CNT` operations are supported.
+        - `test_case_attribute_keys` - tag keys of the test cases. Use the `HAS` or `ANY` operation and pass the keys
+          comma-separated in `value`. There is no limit on the number of keys. In this endpoint `HAS` behaves like
+          `ANY`: a test case matches when it has at least one of the keys.
+        - `test_case_attribute_ids` - tag ids of the test cases. Use the `HAS` operation and pass the ids
+          comma-separated in `value`.
+
+        ### Authority
+
+        - `ADMINISTRATOR`
+        - Project member with a role that allows viewing the project.
+      tags:
+        - test-folders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchCriteriaRQ'
+            example:
+              search_criteria:
+                - filter_key: test_case_attribute_keys
+                  operation: HAS
+                  value: smoke,regression,api
+                - filter_key: test_case_priority
+                  operation: IN
+                  value: HIGH,CRITICAL
+                - filter_key: test_case_name
+                  operation: CNT
+                  value: login
+              offset: 0
+              limit: 300
+              sort: id
+              order: ASC
+        description: |
+          This is a [GET with body payload](https://opensource.zalando.com/restful-api-guidelines/#get-with-body)
+          that doesn't create resources.
+          It returns the test folders matching the query passed as the request input payload.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestFoldersPage'
+              example:
+                items:
+                  - id: 10
+                    name: Authentication
+                    description: Login and logout scenarios
+                    count_of_test_cases: 0
+                    index: 1
+                  - id: 11
+                    name: Login
+                    count_of_test_cases: 4
+                    parent_folder_id: 10
+                    index: 1
+                offset: 0
+                limit: 300
+                total_count: 2
+                sort: id
+                order: ASC
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+      security:
+        - BearerAuth: []
   /invitations:
     post:
       summary: Create user invitation
@@ -2674,22 +2603,16 @@ paths:
           $ref: '#/components/responses/Error'
         '503':
           $ref: '#/components/responses/Error'
-      description: >-
+      description: |-
         Create and send user invitation to email.
-
 
         We can create invitations for new users or for existing users.
 
-
-        We don't update existing users, only assign them to new organizations
-        and projects.
-
+        We don't update existing users, only assign them to new organizations and projects.
 
         ### Authority
 
-
         - `ADMINISTRATOR`
-
         - `USER`
       requestBody:
         content:
@@ -2887,46 +2810,28 @@ paths:
       operationId: post-users-searches
       tags:
         - users
-      description: >
+      description: |
         Create search request for organizations by provided criteria.
 
-
-        You can use the following attributes as a
-        `search_criteria[*].filter_key` for filtering:
-
+        You can use the following attributes as a `search_criteria[*].filter_key` for filtering:
 
         - `uuid` - filter by user UUID.
-
         - `external_id` - filter by user external identifier.
-
         - `email` - filter by user email.
-
         - `full_name` - filter by user full name.
-
         - `account_type` - filter by account type.
-
         - `instance_role` - filter by user role in the instance.
-
         - `active` - filter by user activity.
-
         - `created_at` - date when a user was created.
-
         - `updated_at` - date when a user was updated.
-
         - `org_id` - search by organization id.
-
 
         ### CSV Export
 
-
         Use text/csv for the Accept header to export users.
-
-        For the Swagger UI, you have to select a `Media Type` as `text/csv` in
-        the response section.
-
+        For the Swagger UI, you have to select a `Media Type` as `text/csv` in the response section.
 
         ### Authority
-
 
         - `ADMINISTRATOR`
       parameters:
@@ -3348,19 +3253,36 @@ components:
         - GT
         - LTE
         - LT
+        - HAS
+        - ANY
       description: |
-        Operation to perform for the filter:
+        Comparison to apply between the field (`filter_key`) and `value`.
+        Operations that take several values expect them comma-separated in `value`.
 
-        - EQ - Equal
-        - NE - Not equal
-        - CNT - Contains
-        - NOT_CNT - Not contains
-        - BTW - Between
-        - IN - In
-        - GTE - Greater than or equal
-        - GT - Greater than
-        - LTE - Less than or equal
-        - LT - Less than
+        Single-value fields:
+
+        - `EQ` - Field equals the value. Example: `status` `EQ` `ACTIVE`.
+        - `NE` - Field does not equal the value. Example: `status` `NE` `ACTIVE`.
+        - `CNT` - Text field contains the value as a substring (case-insensitive).
+          Example: `name` `CNT` `port` matches `ReportPortal`.
+        - `NOT_CNT` - Text field does not contain the value as a substring (case-insensitive).
+          Example: `name` `NOT_CNT` `test`.
+        - `GT` - Field is greater than the value (numbers, dates). Example: `users` `GT` `10`.
+        - `GTE` - Field is greater than or equal to the value (numbers, dates). Example: `users` `GTE` `10`.
+        - `LT` - Field is less than the value (numbers, dates). Example: `users` `LT` `10`.
+        - `LTE` - Field is less than or equal to the value (numbers, dates). Example: `users` `LTE` `10`.
+        - `BTW` - Field is between two values, bounds included. `value` is `from,to`.
+          Example: `created_at` `BTW` `2024-01-01T00:00:00Z,2024-12-31T23:59:59Z`.
+        - `IN` - Field equals one of the values. Example: `type` `IN` `INTERNAL,PERSONAL`.
+
+        Collection fields (the field holds a list of values):
+
+        - `HAS` - Field contains all of the values.
+          Example: `organizations` `HAS` `epam,acme` matches `[epam, acme, globex]` but not `[epam]`.
+        - `ANY` - Field contains at least one of the values.
+          Example: `organizations` `ANY` `epam,acme` matches `[epam]` and `[acme, globex]`.
+
+        Not every field supports every operation. Each endpoint lists its filterable fields.
     SearchCriteria:
       title: Search criteria
       type: object
@@ -3397,18 +3319,12 @@ components:
           default: 0
         limit:
           type: integer
-          description: >-
-            The limit used for this page of results. This will be the same as
-            the limit query parameter unless it exceeded the maximum value
-            allowed for this API endpoint.
+          description: The limit used for this page of results. This will be the same as the limit query parameter unless it exceeded the maximum value allowed for this API endpoint.
           minimum: 0
           default: 300
         total_count:
           type: integer
-          description: >-
-            One greater than the offset of the last item in the entire
-            collection. The total number of items in the collection may be less
-            than total_count.
+          description: One greater than the offset of the last item in the entire collection. The total number of items in the collection may be less than total_count.
           minimum: 0
         sort:
           type: string
@@ -3548,12 +3464,9 @@ components:
       title: slug
       type: string
       pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
-      description: >-
+      description: |-
         A slug is used to identify a resource.
-
-        It should be unique and contain only lowercase letters, numbers, and
-        hyphens.
-
+        It should be unique and contain only lowercase letters, numbers, and hyphens.
         It should not start or end with a hyphen.
       minLength: 3
       maxLength: 60
@@ -3780,9 +3693,7 @@ components:
                 $ref: '#/components/schemas/OrganizationInfo'
     OrganizationUser:
       title: Organization user account
-      description: >-
-        A comprehensive set of user information related to a user's
-        organization.
+      description: A comprehensive set of user information related to a user's organization.
       allOf:
         - $ref: '#/components/schemas/UserInfo'
         - type: object
@@ -3871,12 +3782,10 @@ components:
     OrganizationSettingsRetentionPolicy:
       title: Organization retention policy
       type: object
-      description: >-
+      description: |-
         Organisation retention policy settings.
 
-
-        Values for `logs.period` and `attachments.period` cannot exceed the
-        value of `launches.period`.
+        Values for `logs.period` and `attachments.period` cannot exceed the value of `launches.period`.
       required:
         - launches
         - logs
@@ -3899,13 +3808,10 @@ components:
           type: integer
           format: int64
           minimum: 0
-          description: >-
+          description: |-
             Number of time units to keep launches.
-
             Set `0` to keep attachments forever (retention policy disabled).
-
-            This value acts as an upper limit for `logs.period` and
-            `attachments.period`.
+            This value acts as an upper limit for `logs.period` and `attachments.period`.
           default: 7776000
         unit:
           $ref: '#/components/schemas/timeUnit'
@@ -4058,12 +3964,9 @@ components:
           description: Timestamp when integration was created.
     IntegrationConnectionStatus:
       title: Integration connection status
-      description: >-
-        Result of the most recent connection check between the integration and
-        the external system.
-
-        Updated by the explicit connection check endpoint and by background
-        health checks.
+      description: |-
+        Result of the most recent connection check between the integration and the external system.
+        Updated by the explicit connection check endpoint and by background health checks.
       type: object
       required:
         - status
@@ -4077,9 +3980,7 @@ components:
             - UNKNOWN
         message:
           type: string
-          description: >-
-            Diagnostic message returned by the integration plugin. Typically
-            populated when `status` is `DISCONNECTED`.
+          description: Diagnostic message returned by the integration plugin. Typically populated when `status` is `DISCONNECTED`.
         checked_at:
           type: string
           format: date-time
@@ -4119,12 +4020,10 @@ components:
           additionalProperties: true
     OrganizationBase:
       title: Organization definition
-      description: >
+      description: |
         Basic information provided by the client.
 
-
-        A `slug` is a unique identifying part of an organization. Generated
-        according to the organization name if not specified by the user.
+        A `slug` is a unique identifying part of an organization. Generated according to the organization name if not specified by the user.
       type: object
       properties:
         name:
@@ -4213,9 +4112,7 @@ components:
           description: The URI of the resource.
         type:
           type: string
-          description: >-
-            The media type of the resource (e.g., 'application/json' or
-            'image/png').
+          description: The media type of the resource (e.g., 'application/json' or 'image/png').
         title:
           type: string
           description: A human-readable description of the link.
@@ -4303,9 +4200,7 @@ components:
         - name
     ProjectStats:
       title: Project statistics
-      description: >-
-        Aggregated statistics about a project including user, launch, and
-        billing information.
+      description: Aggregated statistics about a project including user, launch, and billing information.
       type: object
       properties:
         user_stats:
@@ -4330,9 +4225,7 @@ components:
               description: Total number of launches in the project.
         billing_stats:
           type: object
-          description: >-
-            Statistics about the project's billing information. Available only
-            if the billing plugin is enabled.
+          description: Statistics about the project's billing information. Available only if the billing plugin is enabled.
           properties:
             storage_usage:
               type: integer
@@ -4381,9 +4274,7 @@ components:
           type: integer
           format: int64
           minimum: 1
-          description: >-
-            Organization identifier; required for ORGANIZATION; optional for
-            PROJECT (if applicable).
+          description: Organization identifier; required for ORGANIZATION; optional for PROJECT (if applicable).
         project_id:
           type: integer
           format: int64
@@ -4394,23 +4285,16 @@ components:
           format: int64
           minimum: 1
           description: Integration identifier.
-      description: >-
+      description: |-
         Context parameters defining where the command should be executed.
-
 
         Scope is derived from provided identifiers:
 
-
         - If `project_id` is present → scope is `PROJECT`.
-
         - Else if `org_id` is present → scope is `ORGANIZATION`.
-
         - Else → scope is `GLOBAL`.
 
-
-        The request MUST include only the identifiers required for the derived
-        scope 
-
+        The request MUST include only the identifiers required for the derived scope 
         and MUST NOT include extra identifiers.
     PluginCommandRQ:
       title: Plugin command request
@@ -4507,11 +4391,9 @@ components:
             is_system:
               type: boolean
               readOnly: true
-              description: >-
+              description: |-
                 Indicates if the log type is a system log type.
-
-                You cannot modify its name and log level or delete system log
-                types.
+                You cannot modify its name and log level or delete system log types.
     LogTypeStyle:
       title: Log Type Style
       description: Style information for a log type.
@@ -4575,9 +4457,7 @@ components:
         type:
           type: string
           minLength: 1
-          description: >-
-            Identifier of the analytics integration to configure, e.g. `all`,
-            `ga`.
+          description: Identifier of the analytics integration to configure, e.g. `all`, `ga`.
     SuccessfulUpdate:
       title: Successful update
       type: object
@@ -4599,34 +4479,49 @@ components:
         - server.features.personal-organization.enabled
         - server.password.min.length
         - secret.key
-      description: >-
+      description: |-
         Key of the server-wide setting to update.
 
-
-        - `server.analytics.all`: Enables or disables analytics across the
-        server.
-
+        - `server.analytics.all`: Enables or disables analytics across the server.
         - `server.details.instance`: Provides details about the server instance.
-
-        - `server.users.sso`: Enables Single Sign-On (SSO) only access for
-        users.
-
-        - `server.session.expiration`: Sets the expiration time for user
-        sessions.
-
+        - `server.users.sso`: Enables Single Sign-On (SSO) only access for users.
+        - `server.session.expiration`: Sets the expiration time for user sessions.
         - `server.sidebar.links`: Configures links in the UI footer.
-
-        - `server.features.important.enabled`: Enables or disables creation of
-        personal organizations for new users.
-
-        - `server.features.personal-organization.enabled`: Enables or disables
-        personal organization features.
-
-        - `server.password.min.length`: Sets the minimum password length
-        (8-256).
-
-        - `secret.key`: Manages the secret key used for various security
-        purposes.
+        - `server.features.important.enabled`: Enables or disables creation of personal organizations for new users.
+        - `server.features.personal-organization.enabled`: Enables or disables personal organization features.
+        - `server.password.min.length`: Sets the minimum password length (8-256).
+        - `secret.key`: Manages the secret key used for various security purposes.
+    TestFolder:
+      title: TestFolder
+      type: object
+      description: Test folder details.
+      properties:
+        id:
+          $ref: '#/components/schemas/identifier'
+        name:
+          type: string
+        description:
+          type: string
+        count_of_test_cases:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Number of test cases in the folder that match the search criteria.
+        parent_folder_id:
+          $ref: '#/components/schemas/identifier'
+        index:
+          type: integer
+          description: Position of the folder among its siblings.
+    TestFoldersPage:
+      title: TestFoldersPage
+      allOf:
+        - $ref: '#/components/schemas/Offset'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/TestFolder'
     Invitation:
       title: Invitation
       type: object
@@ -4725,9 +4620,7 @@ components:
             - INTERNAL
             - SCIM
           default: INTERNAL
-          description: >-
-            Indicates through which service or authentication method the user
-            account was created.
+          description: Indicates through which service or authentication method the user account was created.
         external_id:
           type: string
           description: User external identifier. Provided by external systems.
@@ -4856,10 +4749,7 @@ components:
         default: 300
         minimum: 0
         maximum: 1000
-      description: >-
-        The limit used for this page of results. This will be the same as the
-        limit query parameter unless it exceeded the maximum value allowed for
-        this API endpoint.
+      description: The limit used for this page of results. This will be the same as the limit query parameter unless it exceeded the maximum value allowed for this API endpoint.
     Order:
       name: order
       in: query
