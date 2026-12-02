@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: ReportPortal Test Folders API
+  version: Organization
+  description: API Collection for working with test folders of the Test Case Library.
+  license:
+    name: Apache 2.0
+    url: 'http://www.apache.org/licenses/LICENSE-2.0.html'
+  contact:
+    name: ReportPortal
+    email: support@reportportal.io
+servers:
+  - url: '{host}{basePath}'
+    description: ReportPortal server
+    variables:
+      host:
+        default: 'https://demo.reportportal.io'
+        description: Host name and port (if needed) of Report Portal server
+      basePath:
+        default: /api
+        description: Base path of Report Portal API
+security:
+  - BearerAuth: []
+paths:
+  '/projects/{project_key}/test-folders/searches':
+    parameters:
+      - schema:
+          type: string
+        name: project_key
+        in: path
+        required: true
+        description: Project key.
+    post:
+      summary: Search test folders by complex criteria
+      operationId: searchTestFolders
+      description: |-
+        Search test folders of a project by the criteria of their test cases.
+
+        A folder is returned when it matches the criteria itself or when it is a parent of a matching folder.
+        `count_of_test_cases` is the number of test cases in the folder that match the criteria.
+
+        You can use the following attributes as a `search_criteria[*].filter_key` for filtering:
+
+        - `id`, `name`, `description`, `parent_folder_id` - filter by the folder.
+        - `test_plan_id`, `test_case_name`, `test_case_priority` - filter by the test cases of the folder.
+        - `test_case_description`, `test_case_precondition`, `test_case_instructions`,
+          `test_case_expected_result`, `test_case_requirement` - the content of the test cases of the folder.
+          Only the `CNT` and `NOT_CNT` operations are supported.
+        - `test_case_attribute_keys` - tag keys of the test cases. Use the `HAS` or `ANY` operation and pass the keys
+          comma-separated in `value`. There is no limit on the number of keys. In this endpoint `HAS` behaves like
+          `ANY`: a test case matches when it has at least one of the keys.
+        - `test_case_attribute_ids` - tag ids of the test cases. Use the `HAS` operation and pass the ids
+          comma-separated in `value`.
+
+        ### Authority
+
+        - `ADMINISTRATOR`
+        - Project member with a role that allows viewing the project.
+      tags:
+        - test-folders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: ../models/SearchCriteriaRQ.yaml
+            example:
+              search_criteria:
+                - filter_key: test_case_attribute_keys
+                  operation: HAS
+                  value: 'smoke,regression,api'
+                - filter_key: test_case_priority
+                  operation: IN
+                  value: 'HIGH,CRITICAL'
+                - filter_key: test_case_name
+                  operation: CNT
+                  value: login
+              offset: 0
+              limit: 300
+              sort: id
+              order: ASC
+        description: |
+          This is a [GET with body payload](https://opensource.zalando.com/restful-api-guidelines/#get-with-body)
+          that doesn't create resources.
+          It returns the test folders matching the query passed as the request input payload.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestFoldersPage'
+              example:
+                items:
+                  - id: 10
+                    name: Authentication
+                    description: Login and logout scenarios
+                    count_of_test_cases: 0
+                    index: 1
+                  - id: 11
+                    name: Login
+                    count_of_test_cases: 4
+                    parent_folder_id: 10
+                    index: 1
+                offset: 0
+                limit: 300
+                total_count: 2
+                sort: id
+                order: ASC
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    TestFolder:
+      title: TestFolder
+      type: object
+      description: Test folder details.
+      properties:
+        id:
+          $ref: ../types/identifier.yaml
+        name:
+          type: string
+        description:
+          type: string
+        count_of_test_cases:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Number of test cases in the folder that match the search criteria.
+        parent_folder_id:
+          $ref: ../types/identifier.yaml
+        index:
+          type: integer
+          description: Position of the folder among its siblings.
+    TestFoldersPage:
+      title: TestFoldersPage
+      allOf:
+        - $ref: ../models/Offset.yaml
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/TestFolder'
+  responses:
+    Error:
+      description: Error response
+      content:
+        application/json:
+          schema:
+            $ref: ../models/Error.yaml
+tags:
+  - name: test-folders
+    description: API for working with test folders.
